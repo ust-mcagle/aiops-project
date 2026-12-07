@@ -1,7 +1,7 @@
 param(
   [Parameter(Mandatory)][string]$DiffFile,
   [Parameter(Mandatory)][string]$OutFile,
-  [string]$Model = 'gemini-3.8-flash'
+  [string[]]$Models = @('gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite')
 )
 $ErrorActionPreference = 'Stop'
 
@@ -24,19 +24,25 @@ $diff
 "@
 
 $body = @{ contents = @(@{ parts = @(@{ text = $prompt }) }) } | ConvertTo-Json -Depth 10
-$uri = "https://generativelanguage.googleapis.com/v1beta/models/${Model}:generateContent"
 
 $resp = $null
-for ($i = 1; $i -le 3 -and -not $resp; $i++) {
-  try {
-    $resp = Invoke-RestMethod -Method Post -Uri $uri -Headers @{ 'x-goog-api-key' = $env:GEMINI_API_KEY } -ContentType 'application/json' -Body $body
-  } catch {
-    Write-Host "Attempt $i failed: $($_.Exception.Message)"
-    if ($i -eq 3) { throw }
-    Start-Sleep -Seconds 20
+$used = $null
+foreach ($m in $Models) {
+  for ($i = 1; $i -le 2 -and -not $resp; $i++) {
+    try {
+      $uri = "https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent"
+      $resp = Invoke-RestMethod -Method Post -Uri $uri -Headers @{ 'x-goog-api-key' = $env:GEMINI_API_KEY } -ContentType 'application/json' -Body $body -TimeoutSec 60
+      $used = $m
+    } catch {
+      Write-Host "$m attempt $i failed: $($_.Exception.Message)"
+      Start-Sleep -Seconds 10
+    }
   }
+  if ($resp) { break }
 }
+if (-not $resp) { throw 'All models failed.' }
 
 $text = ($resp.candidates[0].content.parts | Where-Object { $_.text } | ForEach-Object { $_.text }) -join "`n"
-"## AI coding agent review ($Model)`n`n$text" | Set-Content $OutFile
+"## AI coding agent review ($used)`n`n$text" | Set-Content $OutFile
+Write-Host "Model used: $used"
 Write-Host $text

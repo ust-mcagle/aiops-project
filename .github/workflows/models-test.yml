@@ -1,17 +1,11 @@
 name: models-test
 on: workflow_dispatch
-permissions:
-  contents: read
-  models: read
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Call GitHub Models
+      - name: List Gemini models
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          curl -sS https://models.github.ai/inference/chat/completions \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            -H "Content-Type: application/json" \
-            -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Reply with the word ready."}]}'
+          curl -sS "https://generativelanguage.googleapis.com/v1beta/models" -H "x-goog-api-key: $GEMINI_API_KEY" | grep -o '"name": *"models/[^"]*"'

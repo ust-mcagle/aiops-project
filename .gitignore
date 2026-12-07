@@ -2,3 +2,5 @@ results/
 *.tfstate
 *.tfstate.*
 .terraform/
+*.tfplan
+.DS_Store

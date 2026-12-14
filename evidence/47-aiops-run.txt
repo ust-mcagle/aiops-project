@@ -1,0 +1,8 @@
+Alarm: OK	Threshold Crossed: 1 datapoint [26.108661286296698 (14/12/26 01:23:00)] was not greater than or equal to the threshold (70.0).
+Model used: gemini-3.8-flash
+
+**Likely Cause**
+The database CPU spiked to 100% during the load test because the application implements an operational anti-pattern: running a self-managed database on a single instance with no way to scale reads, leading to database CPU saturation under read traffic.
+
+**Recommended Infrastructure Change**
+Migrate the database to Amazon RDS with a read replica for read-heavy workloads, allowing reads to scale across servers.

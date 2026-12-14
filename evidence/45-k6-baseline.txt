@@ -1,0 +1,25 @@
+    checks_failed......: 0.00%   0 out of 725
+
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=6.71s min=1.95s med=6.72s max=10.48s p(90)=6.86s p(95)=6.95s
+      { expected_response:true }...: avg=6.71s min=1.95s med=6.72s max=10.48s p(90)=6.86s p(95)=6.95s
+    http_req_failed................: 0.00%  0 out of 725
+    http_reqs......................: 725    2.967988/s
+
+    EXECUTION
+    iteration_duration.............: avg=6.71s min=1.99s med=6.72s max=10.51s p(90)=6.86s p(95)=6.95s
+    iterations.....................: 725    2.967988/s
+    vus............................: 7      min=7        max=20
+    vus_max........................: 20     min=20       max=20
+
+    NETWORK
+    data_received..................: 426 kB 1.7 kB/s
+    data_sent......................: 57 kB  234 B/s
+
+
+
+
+running (4m04.3s), 00/20 VUs, 725 complete and 0 interrupted iterations
+default ✓ [ 100% ] 20 VUs  4m0s

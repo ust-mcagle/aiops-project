@@ -10,9 +10,9 @@ resource "aws_sns_topic_subscription" "email" {
 
 resource "aws_cloudwatch_metric_alarm" "db_cpu" {
   alarm_name          = "cheatsheet-db-cpu-high"
-  namespace           = "AWS/EC2"
+  namespace           = "AWS/RDS"
   metric_name         = "CPUUtilization"
-  dimensions          = { InstanceId = aws_instance.db.id }
+  dimensions          = { DBInstanceIdentifier = aws_db_instance.primary.identifier }
   statistic           = "Average"
   period              = 60
   evaluation_periods  = 2

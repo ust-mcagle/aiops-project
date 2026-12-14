@@ -1,15 +1,8 @@
-# AWS Well-Architected patterns and anti-patterns
+# AWS Well-Architected patterns and anti-patterns (code review)
 
 ## Reliability
 - Anti-pattern: web server, application and database on one instance (single point of failure).
-- Pattern: separate tiers so each can fail, scale and recover independently.
-- Pattern: use a managed database service with automated backups.
-
-## Performance Efficiency
-- Anti-pattern: a self-managed database on a single instance, with no way to scale reads.
-- Anti-pattern: a database sharing CPU and memory with the web server.
-- Pattern: Amazon RDS with a read replica for read-heavy workloads.
-- Pattern: add indexes for common search queries instead of full table scans.
+- Pattern: separate the web tier and the database tier onto their own instances so each can fail and recover independently.
 
 ## Security
 - Anti-pattern: a database reachable from the internet.

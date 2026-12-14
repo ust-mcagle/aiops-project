@@ -11,6 +11,11 @@ resource "aws_db_parameter_group" "mariadb" {
     name  = "local_infile"
     value = "1"
   }
+
+  parameter {
+    name  = "require_secure_transport"
+    value = "0"
+  }
 }
 
 resource "aws_db_instance" "primary" {

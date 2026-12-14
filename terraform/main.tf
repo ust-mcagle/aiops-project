@@ -57,3 +57,4 @@ resource "aws_instance" "lamp" {
     Name = "cheatsheet-lamp"
   }
 }
+# Demo change: label this instance for the class demo

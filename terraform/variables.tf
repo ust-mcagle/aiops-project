@@ -17,3 +17,8 @@ variable "repo_raw_base" {
   type    = string
   default = "https://raw.githubusercontent.com/ust-mcagle/aiops-project/main"
 }
+
+variable "alert_email" {
+  type        = string
+  description = "Email address that receives CloudWatch alarm notifications"
+}

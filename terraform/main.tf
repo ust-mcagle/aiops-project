@@ -63,6 +63,7 @@ resource "aws_security_group" "db" {
 }
 
 resource "aws_instance" "db" {
+  monitoring                  = true
   ami                         = data.aws_ami.ubuntu.id
   instance_type               = var.instance_type
   vpc_security_group_ids      = [aws_security_group.db.id]

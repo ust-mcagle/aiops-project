@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # =============================================================================
-# AIDev-AIOps demo. Run from the repo root: cd ~/aiops-project
+# AIDev-AIOps demo. Run from the repo root: [cd ~/aiops-project]
 #
-#   Setup     ./scripts/demo.sh build      deploy the site on AWS
-#             ./scripts/demo.sh check      wait until the site works
+#   Setup     [./scripts/demo.sh build]      deploy the site on AWS
+#             [./scripts/demo.sh check]      wait until the site works
 #   Steps 1-5 Act 1: coding agent reviews pull requests 2 and 3 on GitHub
 #   Step 6    Explain the CPU alarm and the load test
-#   Step 7    ./scripts/demo.sh loadtest   start the load test
+#   Step 7    [./scripts/demo.sh loadtest]   start the load test
 #   Step 8    Watch the alarm go to ALARM; the email arrives
-#   Step 9    ./scripts/demo.sh aiops      run the AIOps agent
+#   Step 9    [./scripts/demo.sh aiops]      run the AIOps agent
 #   Steps 10+ Pull request 5, results, close
-#   Cleanup   ./scripts/demo.sh destroy    delete everything on AWS
+#   Cleanup   [./scripts/demo.sh destroy]    delete everything on AWS
 #
 # No secrets are stored here. The DB password and email are typed at a prompt.
 # =============================================================================

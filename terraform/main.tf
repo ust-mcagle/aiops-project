@@ -62,23 +62,6 @@ resource "aws_security_group" "db" {
   }
 }
 
-resource "aws_instance" "db" {
-  monitoring                  = true
-  ami                         = data.aws_ami.ubuntu.id
-  instance_type               = var.instance_type
-  vpc_security_group_ids      = [aws_security_group.db.id]
-  associate_public_ip_address = true
-  user_data_replace_on_change = true
-  user_data = templatefile("${path.module}/user_data_db.sh", {
-    db_password   = var.db_password
-    repo_raw_base = var.repo_raw_base
-  })
-
-  tags = {
-    Name = "cheatsheet-db"
-  }
-}
-
 resource "aws_instance" "web" {
   ami                         = data.aws_ami.ubuntu.id
   instance_type               = var.instance_type
@@ -87,7 +70,8 @@ resource "aws_instance" "web" {
   user_data_replace_on_change = true
   user_data = templatefile("${path.module}/user_data_web.sh", {
     db_password   = var.db_password
-    db_host       = aws_instance.db.private_ip
+    db_host       = aws_db_instance.primary.address
+    db_read_host  = aws_db_instance.replica.address
     repo_raw_base = var.repo_raw_base
   })
 

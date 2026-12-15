@@ -95,3 +95,4 @@ resource "aws_instance" "web" {
     Name = "cheatsheet-web"
   }
 }
+# Demo change: label this instance for the class demo
